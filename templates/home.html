@@ -1,0 +1,23 @@
+<div>
+
+    {% extends "layout.html" %}
+    {% block content %}
+    {% for post in posts %}
+    
+    <div class="card" style="width: 18rem;">
+                <img src="{{ url_for('static', path='userpic.png') }}"
+             class="card-img-top"
+             alt="author"
+             style="height:180px; object-fit:cover;">
+        <div class="card-body">
+            <h5 class="card-title">{{loop.index+1}} . {{post.title}}</h5>
+            <a href="{{ url_for('post', post_id=post.id) }}">Open</a>
+            <h6 class="card-subtitle mb-2 text-body-secondary">Card subtitle</h6>
+            <p class="card-text">{{post.content}}</p>
+        </div>
+    </div>
+    <br/>
+    {% endfor %}
+    
+    {% endblock content%}
+</div>
